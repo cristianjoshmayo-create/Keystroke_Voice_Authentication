@@ -1,7 +1,0 @@
-rank,algorithm,iso_standard,mean_eer_pct,std_eer_pct,pooled_eer_pct,pooled_eer_ci_lo_pct,pooled_eer_ci_hi_pct,mean_auc,pooled_auc,mean_far_at_1pct_frr_pct,mean_frr_at_1pct_far_pct,n_subjects,selected
-1,k-NN,ISO 19795-1 §10.4 algorithm comparison,9.119,7.917,9.755,9.353,10.127,0.9482,0.9541,36.596,87.461,51,WINNER
-2,Random Forest,ISO 19795-1 §10.4 algorithm comparison,9.584,8.986,11.388,10.961,11.734,0.9497,0.9537,26.165,43.431,51,
-3,Gradient Boosting,ISO 19795-1 §10.4 algorithm comparison,10.206,7.875,11.616,11.198,12.048,0.9483,0.9538,33.396,41.775,51,
-4,SVM-RBF,ISO 19795-1 §10.4 algorithm comparison,10.957,8.696,11.882,11.512,12.302,0.9431,0.9483,29.176,51.108,51,
-5,Mahalanobis,ISO 19795-1 §10.4 algorithm comparison,20.386,12.572,21.353,20.850,21.886,0.8555,0.8605,56.541,67.745,51,
-6,Scaled-Manhattan,ISO 19795-1 §10.4 algorithm comparison,23.388,11.521,25.325,24.779,25.838,0.8272,0.8190,56.384,84.755,51,

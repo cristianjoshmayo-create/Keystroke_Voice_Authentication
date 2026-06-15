@@ -1,8 +1,0 @@
-{
-  "reference_user": "jessicamaenayve@gmail.com",
-  "impostor_wav": "clone_1777865531691.wav",
-  "threshold": 0.65,
-  "cosine_genuine_1": 0.7669113874435425,
-  "cosine_genuine_2": 0.8274818062782288,
-  "cosine_impostor": 0.22984297573566437
-}

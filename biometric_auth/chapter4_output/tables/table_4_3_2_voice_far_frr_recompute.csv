@@ -1,8 +1,0 @@
-algorithm,n_target,n_nontarget,EER_pct,FAR_at_1pct_FRR_pct,FRR_at_1pct_FAR_pct
-ECAPA + SVM-RBF,5370,2400,0.747,0.625,0.652
-ECAPA + cosine,5370,2400,0.826,0.708,0.596
-ECAPA + LDA,5370,2400,1.161,1.417,1.397
-ECAPA + Random Forest,5370,2400,1.996,4.167,3.222
-MFCC + Random Forest,5370,2400,25.457,98.167,73.035
-ECAPA + Gradient Boosting,5370,2400,37.66,99.917,60.875
-MFCC + Gradient Boosting,5370,2400,51.298,99.958,91.713
