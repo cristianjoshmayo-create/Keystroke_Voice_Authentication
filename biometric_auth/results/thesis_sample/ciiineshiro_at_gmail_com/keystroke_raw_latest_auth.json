@@ -1,0 +1,284 @@
+{
+  "ts": "2026-05-07T03:49:07.346244+00:00",
+  "username": "ciiineshiro@gmail.com",
+  "stage": "auth",
+  "phrase": "lunar fifty usage nerve",
+  "events": [
+    {
+      "type": "press",
+      "key": "l",
+      "code": "KeyL",
+      "time": 14641.39999961853
+    },
+    {
+      "type": "release",
+      "key": "l",
+      "code": "KeyL",
+      "time": 14775.799999713898
+    },
+    {
+      "type": "press",
+      "key": "u",
+      "code": "KeyU",
+      "time": 14920.89999961853
+    },
+    {
+      "type": "release",
+      "key": "u",
+      "code": "KeyU",
+      "time": 14999.39999961853
+    },
+    {
+      "type": "press",
+      "key": "n",
+      "code": "KeyN",
+      "time": 15121.199999809265
+    },
+    {
+      "type": "press",
+      "key": "a",
+      "code": "KeyA",
+      "time": 15215.699999809265
+    },
+    {
+      "type": "release",
+      "key": "n",
+      "code": "KeyN",
+      "time": 15224.099999904633
+    },
+    {
+      "type": "release",
+      "key": "a",
+      "code": "KeyA",
+      "time": 15311.699999809265
+    },
+    {
+      "type": "press",
+      "key": "r",
+      "code": "KeyR",
+      "time": 15392.199999809265
+    },
+    {
+      "type": "release",
+      "key": "r",
+      "code": "KeyR",
+      "time": 15479.5
+    },
+    {
+      "type": "press",
+      "key": " ",
+      "code": "Space",
+      "time": 15504.89999961853
+    },
+    {
+      "type": "press",
+      "key": "f",
+      "code": "KeyF",
+      "time": 15615.699999809265
+    },
+    {
+      "type": "release",
+      "key": " ",
+      "code": "Space",
+      "time": 15631.299999713898
+    },
+    {
+      "type": "release",
+      "key": "f",
+      "code": "KeyF",
+      "time": 15695.699999809265
+    },
+    {
+      "type": "press",
+      "key": "i",
+      "code": "KeyI",
+      "time": 15696.199999809265
+    },
+    {
+      "type": "press",
+      "key": "f",
+      "code": "KeyF",
+      "time": 15776.099999904633
+    },
+    {
+      "type": "release",
+      "key": "i",
+      "code": "KeyI",
+      "time": 15792.199999809265
+    },
+    {
+      "type": "release",
+      "key": "f",
+      "code": "KeyF",
+      "time": 15847.699999809265
+    },
+    {
+      "type": "press",
+      "key": "t",
+      "code": "KeyT",
+      "time": 16056.799999713898
+    },
+    {
+      "type": "release",
+      "key": "t",
+      "code": "KeyT",
+      "time": 16136.299999713898
+    },
+    {
+      "type": "press",
+      "key": "y",
+      "code": "KeyY",
+      "time": 16247.799999713898
+    },
+    {
+      "type": "release",
+      "key": "y",
+      "code": "KeyY",
+      "time": 16304.599999904633
+    },
+    {
+      "type": "press",
+      "key": " ",
+      "code": "Space",
+      "time": 16631.699999809265
+    },
+    {
+      "type": "release",
+      "key": " ",
+      "code": "Space",
+      "time": 16783.39999961853
+    },
+    {
+      "type": "press",
+      "key": "u",
+      "code": "KeyU",
+      "time": 16808.39999961853
+    },
+    {
+      "type": "release",
+      "key": "u",
+      "code": "KeyU",
+      "time": 16951.39999961853
+    },
+    {
+      "type": "press",
+      "key": "s",
+      "code": "KeyS",
+      "time": 17264.199999809265
+    },
+    {
+      "type": "press",
+      "key": "a",
+      "code": "KeyA",
+      "time": 17377.39999961853
+    },
+    {
+      "type": "release",
+      "key": "s",
+      "code": "KeyS",
+      "time": 17431.5
+    },
+    {
+      "type": "press",
+      "key": "g",
+      "code": "KeyG",
+      "time": 17447.699999809265
+    },
+    {
+      "type": "release",
+      "key": "a",
+      "code": "KeyA",
+      "time": 17511.5
+    },
+    {
+      "type": "release",
+      "key": "g",
+      "code": "KeyG",
+      "time": 17560.299999713898
+    },
+    {
+      "type": "press",
+      "key": "e",
+      "code": "KeyE",
+      "time": 17672.89999961853
+    },
+    {
+      "type": "release",
+      "key": "e",
+      "code": "KeyE",
+      "time": 17784.39999961853
+    },
+    {
+      "type": "press",
+      "key": " ",
+      "code": "Space",
+      "time": 17847.799999713898
+    },
+    {
+      "type": "release",
+      "key": " ",
+      "code": "Space",
+      "time": 17943.89999961853
+    },
+    {
+      "type": "press",
+      "key": "n",
+      "code": "KeyN",
+      "time": 18040.5
+    },
+    {
+      "type": "release",
+      "key": "n",
+      "code": "KeyN",
+      "time": 18152.299999713898
+    },
+    {
+      "type": "press",
+      "key": "e",
+      "code": "KeyE",
+      "time": 18168.599999904633
+    },
+    {
+      "type": "release",
+      "key": "e",
+      "code": "KeyE",
+      "time": 18231.39999961853
+    },
+    {
+      "type": "press",
+      "key": "r",
+      "code": "KeyR",
+      "time": 18327.799999713898
+    },
+    {
+      "type": "release",
+      "key": "r",
+      "code": "KeyR",
+      "time": 18440.099999904633
+    },
+    {
+      "type": "press",
+      "key": "v",
+      "code": "KeyV",
+      "time": 18456.299999713898
+    },
+    {
+      "type": "release",
+      "key": "v",
+      "code": "KeyV",
+      "time": 18591.89999961853
+    },
+    {
+      "type": "press",
+      "key": "e",
+      "code": "KeyE",
+      "time": 18599.89999961853
+    },
+    {
+      "type": "release",
+      "key": "e",
+      "code": "KeyE",
+      "time": 18704.699999809265
+    }
+  ]
+}

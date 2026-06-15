@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Anti-spoof Capture Harness</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="/static/js/api.js"></script>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, sans-serif; background:#111; color:#eee; margin:0; padding:24px; max-width:760px; margin:0 auto; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color:#888; margin-bottom: 20px; }
+  .phrase { background:#1f2937; border:1px solid #374151; border-radius:10px; padding:18px; text-align:center; font-size:28px; letter-spacing:0.5px; margin: 18px 0; }
+  .row { display:flex; gap:8px; margin: 12px 0; flex-wrap: wrap; }
+  button { background:#374151; color:#eee; border:1px solid #4b5563; border-radius:8px; padding:10px 16px; font-size:15px; cursor:pointer; }
+  button:hover:not(:disabled) { background:#4b5563; }
+  button:disabled { opacity:0.5; cursor:not-allowed; }
+  button.active { background:#2563eb; border-color:#3b82f6; }
+  button.rec { background:#dc2626; border-color:#ef4444; }
+  .counts { display:flex; gap:16px; font-size:14px; margin: 8px 0 16px; }
+  .counts span { background:#1f2937; padding:6px 12px; border-radius:6px; }
+  .counts b { color:#10b981; }
+  .status { min-height: 28px; margin: 12px 0; font-size:14px; color:#9ca3af; }
+  .log { background:#0b0f17; border:1px solid #1f2937; border-radius:8px; padding:10px; height:160px; overflow:auto; font-family: ui-monospace, Consolas, monospace; font-size:12px; color:#9ca3af; white-space: pre; }
+  .help { font-size:13px; color:#9ca3af; line-height:1.55; background:#0b0f17; border:1px solid #1f2937; padding:12px; border-radius:8px; margin-top:16px; }
+  kbd { background:#374151; padding:1px 6px; border-radius:4px; font-size:12px; }
+</style>
+</head>
+<body>
+
+<h1>Anti-spoof capture harness</h1>
+<div class="sub">Records WAVs through the same audio path as production (16 kHz mono, trim+auto-gain) and saves them under <code>ml/antispoof_samples/&lt;group&gt;/</code>. No DB writes, no models touched.</div>
+
+<div>Fixed phrase to record (say it the same way every time):</div>
+<div class="phrase" id="phrase">river candle window purple</div>
+
+<div>Group:</div>
+<div class="row" id="group-row">
+  <button data-group="genuine" class="active">Genuine (live mic)</button>
+  <button data-group="replay">Replay (phone speaker → laptop mic)</button>
+  <button data-group="clone">Clone (TTS / ElevenLabs → phone speaker → laptop mic)</button>
+</div>
+
+<div class="counts" id="counts">
+  <span>genuine: <b id="c-genuine">0</b>/20</span>
+  <span>replay: <b id="c-replay">0</b>/20</span>
+  <span>clone: <b id="c-clone">0</b>/20</span>
+</div>
+
+<div class="row">
+  <button id="rec-btn">Start recording</button>
+  <button id="refresh-btn">Refresh counts</button>
+</div>
+
+<div class="status" id="status">Idle.</div>
+<div class="log" id="log"></div>
+
+<div class="help">
+<b>How to use</b><br>
+1. Pick a <b>group</b> above.<br>
+2. Click <b>Start recording</b>, say the phrase, click <b>Stop</b>.<br>
+3. Aim for ~20 per group. Use the same phrase, same mic, same room each time.<br>
+&nbsp;&nbsp;<b>Genuine</b>: speak directly into laptop mic.<br>
+&nbsp;&nbsp;<b>Replay</b>: play a recording of yourself saying the phrase from your phone speaker, ~15–30cm from the laptop mic.<br>
+&nbsp;&nbsp;<b>Clone</b>: generate the phrase via ElevenLabs/Coqui using ~30s of your voice, play it through phone speaker → laptop mic.<br>
+4. After capturing, score with: <kbd>python ml/test_aasist_score.py ml/antispoof_samples/genuine ml/antispoof_samples/replay ml/antispoof_samples/clone</kbd>
+</div>
+
+<script>
+// ── State ────────────────────────────────────────────────────────────────────
+const State = {
+  group: "genuine",
+  audioCtx: null,
+  stream: null,
+  workletNode: null,
+  isRecording: false,
+  samples: [],
+  nativeSr: 44100,
+};
+
+const TARGET_SR = 16000;
+const MIN_SPEECH_MS = 800;
+const MAX_DURATION_MS = 10000;
+
+const $log    = document.getElementById("log");
+const $status = document.getElementById("status");
+const $btn    = document.getElementById("rec-btn");
+const $refresh = document.getElementById("refresh-btn");
+
+function log(msg) {
+  const ts = new Date().toLocaleTimeString();
+  $log.textContent += `[${ts}] ${msg}\n`;
+  $log.scrollTop = $log.scrollHeight;
+}
+function setStatus(msg) { $status.textContent = msg; }
+
+// ── Group selection ──────────────────────────────────────────────────────────
+document.getElementById("group-row").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-group]");
+  if (!b) return;
+  document.querySelectorAll("#group-row button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  State.group = b.dataset.group;
+  setStatus(`Group set to "${State.group}".`);
+});
+
+// ── Counts ───────────────────────────────────────────────────────────────────
+async function refreshCounts() {
+  try {
+    const r = await fetch(`${API_BASE}/antispoof/counts`);
+    const d = await r.json();
+    document.getElementById("c-genuine").textContent = d.genuine ?? 0;
+    document.getElementById("c-replay").textContent  = d.replay  ?? 0;
+    document.getElementById("c-clone").textContent   = d.clone   ?? 0;
+  } catch (e) { log("count fetch failed: " + e.message); }
+}
+$refresh.onclick = refreshCounts;
+refreshCounts();
+
+// ── Audio helpers (mirrors speech.js pipeline) ──────────────────────────────
+function resample(samples, src, dst) {
+  if (src === dst) return samples;
+  const ratio = src / dst;
+  const len = Math.round(samples.length / ratio);
+  const out = new Float32Array(len);
+  for (let i = 0; i < len; i++) {
+    const pos = i * ratio, idx = Math.floor(pos), frac = pos - idx;
+    out[i] = (samples[idx] || 0) + frac * ((samples[idx+1] || 0) - (samples[idx] || 0));
+  }
+  return out;
+}
+
+function autoGain(samples) {
+  const rms = Math.sqrt(samples.reduce((s,x)=>s+x*x,0) / samples.length);
+  if (rms < 0.0005 || rms >= 0.15) return samples;
+  const gain = Math.min(0.08 / rms, 8.0);
+  log(`auto-gain x${gain.toFixed(2)} (rms=${rms.toFixed(4)})`);
+  const out = new Float32Array(samples.length);
+  for (let i = 0; i < samples.length; i++) out[i] = Math.max(-1, Math.min(1, samples[i] * gain));
+  return out;
+}
+
+function trimSilence(raw, sr) {
+  const padFrames = Math.round(sr * 0.2);
+  const absSorted = Array.from(raw, Math.abs).sort((a,b)=>a-b);
+  const noiseFloor = absSorted[Math.floor(absSorted.length * 0.10)] || 0;
+  const thresh = Math.max(noiseFloor * 3.0, 0.002);
+  let s=0, e=raw.length-1;
+  for (let i=0; i<raw.length; i++)       { if (Math.abs(raw[i]) > thresh) { s = Math.max(0, i-padFrames); break; } }
+  for (let i=raw.length-1; i>=0; i--)    { if (Math.abs(raw[i]) > thresh) { e = Math.min(raw.length-1, i+padFrames); break; } }
+  return raw.slice(s, e+1);
+}
+
+function float32ToWav(samples, sr) {
+  const dataSize = samples.length * 2;
+  const buf = new ArrayBuffer(44 + dataSize);
+  const v = new DataView(buf);
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o+i, s.charCodeAt(i)); };
+  ws(0, "RIFF"); v.setUint32(4, 36+dataSize, true);
+  ws(8, "WAVE"); ws(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr*2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  ws(36, "data"); v.setUint32(40, dataSize, true);
+  let off = 44;
+  for (let i = 0; i < samples.length; i++, off += 2) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(off, s < 0 ? s*0x8000 : s*0x7FFF, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+function blobToB64(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onloadend = () => resolve(r.result.split(",")[1]);
+    r.onerror = reject;
+    r.readAsDataURL(blob);
+  });
+}
+
+function buildWorkletUrl() {
+  const code = `
+    class C extends AudioWorkletProcessor {
+      constructor() { super(); this._buf = new Float32Array(4096); this._fill = 0; }
+      process(inputs) {
+        const ch = inputs[0] && inputs[0][0]; if (!ch) return true;
+        for (let i = 0; i < ch.length; i++) {
+          this._buf[this._fill++] = ch[i];
+          if (this._fill === this._buf.length) { this.port.postMessage(this._buf.slice(0)); this._fill = 0; }
+        }
+        return true;
+      }
+    }
+    registerProcessor('pcm-collector', C);
+  `;
+  return URL.createObjectURL(new Blob([code], { type: "application/javascript" }));
+}
+
+// ── Recording ────────────────────────────────────────────────────────────────
+let watchdog = null;
+
+async function startRec() {
+  try {
+    State.samples = [];
+    setStatus("Requesting mic…");
+    State.stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        channelCount: 1,
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false,
+        sampleRate: { ideal: 16000 },
+      }
+    });
+    State.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    State.nativeSr = State.audioCtx.sampleRate;
+
+    const url = buildWorkletUrl();
+    await State.audioCtx.audioWorklet.addModule(url);
+    URL.revokeObjectURL(url);
+
+    const src = State.audioCtx.createMediaStreamSource(State.stream);
+    State.workletNode = new AudioWorkletNode(State.audioCtx, "pcm-collector");
+    State.workletNode.port.onmessage = (e) => {
+      if (!State.isRecording) return;
+      State.samples.push(new Float32Array(e.data));
+    };
+    src.connect(State.workletNode);
+
+    State.isRecording = true;
+    watchdog = setTimeout(() => { if (State.isRecording) stopRec(); }, MAX_DURATION_MS);
+
+    setStatus(`🔴 Recording (${State.group})… click Stop when done.`);
+    $btn.textContent = "Stop recording";
+    $btn.classList.add("rec");
+    $btn.onclick = stopRec;
+  } catch (e) {
+    log("startRec error: " + e.message);
+    setStatus("❌ " + e.message);
+    resetBtn();
+  }
+}
+
+async function stopRec() {
+  if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+  if (!State.isRecording) return;
+  State.isRecording = false;
+
+  if (State.workletNode) { State.workletNode.disconnect(); State.workletNode = null; }
+  if (State.audioCtx)    { State.audioCtx.close().catch(()=>{}); State.audioCtx = null; }
+  if (State.stream)      { State.stream.getTracks().forEach(t=>t.stop()); State.stream = null; }
+
+  setStatus("Processing…");
+
+  if (State.samples.length === 0) { setStatus("❌ No audio captured."); resetBtn(); return; }
+
+  const total = State.samples.reduce((s,f)=>s+f.length,0);
+  const raw = new Float32Array(total);
+  let off=0; for (const c of State.samples) { raw.set(c, off); off += c.length; }
+
+  const trimmed = trimSilence(raw, State.nativeSr);
+  const resampled = resample(trimmed, State.nativeSr, TARGET_SR);
+  const durMs = (resampled.length / TARGET_SR) * 1000;
+
+  if (durMs < MIN_SPEECH_MS) {
+    setStatus(`❌ Too short (${(durMs/1000).toFixed(2)}s). Try again.`);
+    resetBtn();
+    return;
+  }
+
+  const finalSamples = autoGain(resampled);
+  const wav = float32ToWav(finalSamples, TARGET_SR);
+  const b64 = await blobToB64(wav);
+  log(`captured ${(durMs/1000).toFixed(2)}s, ${wav.size} bytes -> uploading as "${State.group}"`);
+
+  try {
+    const r = await fetch(`${API_BASE}/antispoof/capture`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ audio_data: b64, group: State.group })
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || ("HTTP " + r.status));
+    log(`saved ${d.saved} (group "${d.group}", count=${d.count})`);
+    setStatus(`✅ Saved as ${d.saved}.`);
+    refreshCounts();
+  } catch (e) {
+    log("upload error: " + e.message);
+    setStatus("❌ Upload failed: " + e.message);
+  }
+  resetBtn();
+}
+
+function resetBtn() {
+  $btn.textContent = "Start recording";
+  $btn.classList.remove("rec");
+  $btn.onclick = startRec;
+}
+
+$btn.onclick = startRec;
+</script>
+</body>
+</html>

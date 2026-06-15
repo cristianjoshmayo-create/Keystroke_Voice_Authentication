@@ -1,0 +1,102 @@
+[
+  {
+    "id": 3427,
+    "auth_method": "keystroke",
+    "confidence_score": 0.384375,
+    "result": "denied",
+    "failed_attempts": 0,
+    "template_maturity": 2,
+    "effective_threshold": 0.45,
+    "attempted_at": "2026-05-07T03:56:29.890928"
+  },
+  {
+    "id": 3426,
+    "auth_method": "password",
+    "confidence_score": 1.0,
+    "result": "granted",
+    "failed_attempts": 0,
+    "template_maturity": null,
+    "effective_threshold": null,
+    "attempted_at": "2026-05-07T03:56:00.706411"
+  },
+  {
+    "id": 3425,
+    "auth_method": "fusion",
+    "confidence_score": 0.656635625,
+    "result": "granted",
+    "failed_attempts": 0,
+    "template_maturity": 1,
+    "effective_threshold": null,
+    "attempted_at": "2026-05-07T03:49:29.669909"
+  },
+  {
+    "id": 3424,
+    "auth_method": "voice",
+    "confidence_score": 0.6659,
+    "result": "granted",
+    "failed_attempts": 0,
+    "template_maturity": null,
+    "effective_threshold": null,
+    "attempted_at": "2026-05-07T03:49:28.653832"
+  },
+  {
+    "id": 3423,
+    "auth_method": "keystroke",
+    "confidence_score": 0.6453125,
+    "result": "uncertain",
+    "failed_attempts": 0,
+    "template_maturity": 1,
+    "effective_threshold": 0.45,
+    "attempted_at": "2026-05-07T03:49:06.535730"
+  },
+  {
+    "id": 3422,
+    "auth_method": "password",
+    "confidence_score": 1.0,
+    "result": "granted",
+    "failed_attempts": 0,
+    "template_maturity": null,
+    "effective_threshold": null,
+    "attempted_at": "2026-05-07T03:48:55.904924"
+  },
+  {
+    "id": 3421,
+    "auth_method": "fusion",
+    "confidence_score": 0.609628125,
+    "result": "granted",
+    "failed_attempts": 0,
+    "template_maturity": 0,
+    "effective_threshold": null,
+    "attempted_at": "2026-05-07T03:44:54.372106"
+  },
+  {
+    "id": 3420,
+    "auth_method": "voice",
+    "confidence_score": 0.606,
+    "result": "granted",
+    "failed_attempts": 0,
+    "template_maturity": null,
+    "effective_threshold": null,
+    "attempted_at": "2026-05-07T03:44:53.197606"
+  },
+  {
+    "id": 3419,
+    "auth_method": "keystroke",
+    "confidence_score": 0.6140625,
+    "result": "uncertain",
+    "failed_attempts": 0,
+    "template_maturity": 0,
+    "effective_threshold": 0.45,
+    "attempted_at": "2026-05-07T03:44:35.941533"
+  },
+  {
+    "id": 3418,
+    "auth_method": "password",
+    "confidence_score": 1.0,
+    "result": "granted",
+    "failed_attempts": 0,
+    "template_maturity": null,
+    "effective_threshold": null,
+    "attempted_at": "2026-05-07T03:44:26.026164"
+  }
+]

@@ -1,0 +1,8 @@
+rank,algorithm,ml_role,iso_standard,eer_pct,eer_ci_lo_pct,eer_ci_hi_pct,auc,auc_ci_lo,auc_ci_hi,n_target,n_nontarget,selected
+1,ECAPA + SVM-RBF,ML feature extractor + ML supervised classifier,ISO 19795-1 §10.4 algorithm comparison,0.750,0.583,1.000,0.99949,0.99899,0.99970,5370,2400,WINNER
+2,ECAPA + cosine,ML feature extractor (ECAPA),ISO 19795-1 §10.4 algorithm comparison,0.819,0.559,1.043,0.99925,0.99852,0.99962,5370,2400,
+3,ECAPA + LDA,ML feature extractor + ML linear backend,ISO 19795-1 §10.4 algorithm comparison,1.155,0.912,1.378,0.99914,0.99845,0.99952,5370,2400,
+4,ECAPA + Random Forest,ML feature extractor + ML supervised classifier,ISO 19795-1 §10.4 algorithm comparison,2.006,1.706,2.328,0.99772,0.99685,0.99821,5370,2400,
+5,ECAPA + Gradient Boosting,ML feature extractor + ML supervised classifier,ISO 19795-1 §10.4 algorithm comparison,23.352,22.480,24.339,0.82966,0.82109,0.83874,5370,2400,
+6,MFCC + Random Forest,Hand-crafted features + ML supervised classifier,ISO 19795-1 §10.4 algorithm comparison,25.101,24.123,26.195,0.82461,0.81436,0.83312,5370,2400,
+7,MFCC + Gradient Boosting,Hand-crafted features + ML supervised classifier,ISO 19795-1 §10.4 algorithm comparison,38.827,37.773,39.996,0.66815,0.65659,0.67934,5370,2400,

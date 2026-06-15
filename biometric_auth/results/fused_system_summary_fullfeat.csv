@@ -1,0 +1,14 @@
+metric,value,notes
+n_genuine_pairs,226,
+n_impostor_pairs,3842,
+n_users,18,
+as_deployed_FAR,0.000000,"impostors granted by production rule (thresholds 0.55/0.80, /fuse case A T=0.58, B T=0.65)"
+as_deployed_FRR,0.362832,genuine denied by production rule
+parametric_EER,0.163717,"sweep on max(ks, 0.45*ks+0.55*voice) with floors/veto enforced"
+parametric_FAR_at_EER,0.000000,
+parametric_FRR_at_EER,0.327434,
+parametric_AUC,0.836283,
+always_fused_EER,0.000260,"baseline: 0.45*ks+0.55*voice, no routing"
+always_fused_FAR_at_EER,0.000521,
+always_fused_FRR_at_EER,0.000000,
+always_fused_AUC,0.999998,

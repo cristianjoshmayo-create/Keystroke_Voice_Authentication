@@ -1,0 +1,2 @@
+algorithm,n_users,mean_eer,std_eer,min_eer,max_eer,mean_far,mean_frr,mean_auc
+ModelB_RF_PI,22,0.0173,0.0407,0.0000,0.1726,0.0180,0.0166,0.9970

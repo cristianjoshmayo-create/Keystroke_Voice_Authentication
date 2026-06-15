@@ -1,0 +1,8 @@
+venv/
+venv310/
+__pycache__/
+*.pyc
+.env
+*.db
+ml/datasets/
+data/asvspoof2019_LA/

@@ -1,0 +1,6 @@
+algorithm,n_speakers,mean_far,mean_frr,mean_eer,std_eer,mean_auc
+MFCC + GMM,40,0.0003,0.0000,0.0002,0.0007,1.0000
+ECAPA + Cosine,40,0.0009,0.0000,0.0004,0.0028,0.9999
+MFCC + SVM_RBF,40,0.0120,0.0100,0.0110,0.0318,0.9980
+MFCC + Cosine,40,0.0443,0.0500,0.0471,0.0532,0.9837
+MFCC + kNN_Manhattan,40,0.7963,0.7975,0.7969,0.1083,0.1358

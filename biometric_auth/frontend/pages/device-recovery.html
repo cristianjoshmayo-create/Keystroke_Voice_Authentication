@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recover Access | Biometric Auth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: { extend: {
+          fontFamily: { headline:["Inter","sans-serif"], body:["Inter","sans-serif"], mono:["JetBrains Mono","monospace"] },
+          borderRadius: { DEFAULT:"0.5rem", lg:"0.5rem", xl:"1.5rem", full:"9999px" }
+        }}
+      }
+    </script>
+    <style>
+      :root {
+        --color-background:#f9f9ff; --color-surface:#f9f9ff;
+        --color-surface-container-lowest:#ffffff; --color-surface-container-low:#f1f3ff;
+        --color-surface-container:#e9edff; --color-surface-container-high:#e1e8fd;
+        --color-surface-container-highest:#dce2f7;
+        --color-on-surface:#141b2b; --color-on-surface-variant:#434655;
+        --color-outline:#737686; --color-outline-variant:#c3c6d7;
+        --color-primary:#004ac6; --color-on-primary:#ffffff;
+        --color-primary-container:#2563eb; --color-on-primary-container:#eeefff;
+        --color-error:#ba1a1a; --color-error-container:#ffdad6; --color-on-error-container:#93000a;
+        --navbar-bg:#ffffff;
+        --card-shadow:0 32px 64px -12px rgba(20,27,43,0.06);
+      }
+      .dark {
+        --color-background:#111827; --color-surface:#111827;
+        --color-surface-container-lowest:#0d1117; --color-surface-container-low:#161e2e;
+        --color-surface-container:#1a2235; --color-surface-container-high:#1f2a3e;
+        --color-surface-container-highest:#243148;
+        --color-on-surface:#e2e6f8; --color-on-surface-variant:#a8adc5;
+        --color-outline:#6b7090; --color-outline-variant:#2e3550;
+        --color-primary:#93b4ff; --color-on-primary:#002882;
+        --color-primary-container:#3d70f0; --color-on-primary-container:#dce8ff;
+        --navbar-bg:#0d1117;
+        --card-shadow:0 32px 64px -12px rgba(0,0,0,0.4);
+      }
+      body { background-color:var(--color-background); color:var(--color-on-surface); font-family:Inter,sans-serif; }
+      .design-card { background:var(--color-surface-container-lowest); border:1px solid color-mix(in srgb,var(--color-outline-variant) 15%,transparent); box-shadow:var(--card-shadow); }
+      .design-input { background:var(--color-surface-container-highest); color:var(--color-on-surface); border:1px solid var(--color-outline-variant); }
+      .design-input::placeholder { color:var(--color-outline); }
+      .design-input:focus { border-color:var(--color-primary); box-shadow:0 0 0 4px color-mix(in srgb,var(--color-primary) 20%,transparent); outline:none; }
+      .design-btn-primary { background:var(--color-primary-container); color:var(--color-on-primary-container); }
+      .design-btn-primary:hover { background:var(--color-primary); color:#fff; }
+      .design-btn-primary:disabled { background:var(--color-outline-variant); color:var(--color-outline); cursor:not-allowed; }
+      .text-on-surface { color:var(--color-on-surface); }
+      .text-on-surface-variant { color:var(--color-on-surface-variant); }
+      .text-primary { color:var(--color-primary); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center px-4 py-12">
+
+  <div class="w-full max-w-sm">
+
+    <!-- Logo pill -->
+    <div class="flex justify-center mb-6">
+      <div class="signature-gradient text-white text-xs font-bold tracking-widest px-4 py-2 rounded-full"
+           style="background:linear-gradient(135deg,#004ac6 0%,#2563eb 100%);">
+        BIOMETRIC AUTHENTICATION
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="design-card rounded-2xl p-8" id="card-main">
+
+      <!-- Icon + title -->
+      <div class="flex flex-col items-center mb-6">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mb-3"
+             style="background:color-mix(in srgb,#b56300 12%,transparent);">
+          <span class="material-symbols-outlined text-3xl" style="color:#b56300;font-variation-settings:'FILL' 1;">lock_open</span>
+        </div>
+        <h1 class="text-on-surface font-bold text-xl text-center">Recover access</h1>
+        <p class="text-on-surface-variant text-sm text-center mt-1">
+          Enter your password to bypass biometrics this one time.
+        </p>
+      </div>
+
+      <!-- Account badge -->
+      <div class="rounded-lg px-4 py-2 mb-5 text-center text-sm font-mono"
+           style="background:var(--color-surface-container-low);color:var(--color-primary);"
+           id="email-badge">—</div>
+
+      <!-- Password input -->
+      <label class="text-on-surface-variant text-xs font-semibold block mb-1 ml-1">Password</label>
+      <input id="pw-input"
+             type="password"
+             placeholder="Your account password"
+             autocomplete="current-password"
+             class="design-input w-full px-4 py-3 rounded-lg text-sm mb-4"/>
+
+      <!-- Status -->
+      <p id="status-msg" class="text-center text-sm mb-4 min-h-[20px]"></p>
+
+      <!-- Submit -->
+      <button id="submit-btn"
+              class="design-btn-primary w-full py-3 rounded-lg font-semibold text-sm transition-colors">
+        Continue to dashboard
+      </button>
+
+      <!-- Tips -->
+      <div class="mt-5 rounded-lg px-4 py-3 text-xs text-on-surface-variant"
+           style="background:var(--color-surface-container-low);">
+        <p class="font-semibold text-on-surface mb-1">Once you're in:</p>
+        <ul class="list-disc list-inside space-y-1">
+          <li>If you're on a <strong>new device</strong>, use <em>Re-record keystroke</em> and <em>Re-record voice</em> from the dashboard to register this device.</li>
+          <li>If it was just a <strong>bad biometric day</strong>, close the tab when you're done — nothing changes.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Invalid/expired state (hidden by default) -->
+    <div class="design-card rounded-2xl p-8 hidden" id="card-invalid">
+      <div class="flex flex-col items-center text-center">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mb-3"
+             style="background:color-mix(in srgb,#ba1a1a 12%,transparent);">
+          <span class="material-symbols-outlined text-3xl" style="color:#ba1a1a;font-variation-settings:'FILL' 1;">error</span>
+        </div>
+        <h1 class="text-on-surface font-bold text-xl mb-2">Link invalid or expired</h1>
+        <p class="text-on-surface-variant text-sm mb-5">
+          This recovery link has expired, already been used, or is no longer valid.
+          Try logging in again — if biometrics keep failing you'll receive a new link.
+        </p>
+        <a href="/static/pages/login.html"
+           class="design-btn-primary px-6 py-3 rounded-lg font-semibold text-sm text-center inline-block">
+          Back to login
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const API_BASE = `${window.location.protocol}//${window.location.host}/api`;
+
+    const params   = new URLSearchParams(window.location.search);
+    const TOKEN    = params.get("token") || "";
+
+    const cardMain    = document.getElementById("card-main");
+    const cardInvalid = document.getElementById("card-invalid");
+    const emailBadge  = document.getElementById("email-badge");
+    const pwInput     = document.getElementById("pw-input");
+    const statusMsg   = document.getElementById("status-msg");
+    const submitBtn   = document.getElementById("submit-btn");
+
+    function setStatus(msg, cls = "text-on-surface-variant") {
+      statusMsg.textContent = msg;
+      statusMsg.className   = `text-center text-sm mb-4 min-h-[20px] ${cls}`;
+    }
+
+    // Validate token on page load — show invalid card if already expired.
+    async function init() {
+      if (!TOKEN) { showInvalid(); return; }
+      try {
+        // A HEAD/GET to the verify endpoint without a password just checks
+        // the token exists. We do a lightweight check via the info endpoint.
+        const res = await fetch(
+          `${API_BASE}/auth/device-recovery/info?token=${encodeURIComponent(TOKEN)}`
+        );
+        if (!res.ok) { showInvalid(); return; }
+        const data = await res.json();
+        if (!data.valid) { showInvalid(); return; }
+        emailBadge.textContent = data.email || "";
+      } catch (_e) {
+        // Can't reach server — still show the form; the verify call will fail
+        // with a clear error if the token is actually bad.
+      }
+    }
+
+    function showInvalid() {
+      cardMain.classList.add("hidden");
+      cardInvalid.classList.remove("hidden");
+    }
+
+    async function submit() {
+      const pw = pwInput.value;
+      if (!pw) { setStatus("Enter your password.", "text-red-400"); return; }
+      submitBtn.disabled    = true;
+      submitBtn.textContent = "Verifying…";
+      setStatus("⏳ Verifying password…", "text-yellow-500");
+
+      try {
+        const res  = await fetch(`${API_BASE}/auth/device-recovery/verify`, {
+          method:  "POST",
+          headers: { "Content-Type": "application/json" },
+          body:    JSON.stringify({ token: TOKEN, password: pw })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.ok) {
+          setStatus("✅ Password verified — opening dashboard…", "text-green-500");
+          try {
+            sessionStorage.setItem("authUsername",       data.email);
+            sessionStorage.setItem("authLoginAt",        String(Date.now()));
+            sessionStorage.setItem("authLastMethod",     "device_recovery");
+            sessionStorage.setItem("authLastConfidence", "1.0");
+          } catch (_e) {}
+          setTimeout(() => {
+            window.location.href = "/static/pages/dashboard.html";
+          }, 800);
+        } else if (res.status === 400) {
+          showInvalid();
+        } else {
+          setStatus(data.error || data.detail || "Wrong password.", "text-red-400");
+          submitBtn.disabled    = false;
+          submitBtn.textContent = "Continue to dashboard";
+        }
+      } catch (_e) {
+        setStatus("Network error. Try again.", "text-red-400");
+        submitBtn.disabled    = false;
+        submitBtn.textContent = "Continue to dashboard";
+      }
+    }
+
+    submitBtn.addEventListener("click", submit);
+    pwInput.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+
+    init();
+    pwInput.focus();
+  </script>
+
+</body>
+</html>

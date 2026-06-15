@@ -1,0 +1,25 @@
+metric,value,ci_lo,ci_hi,note
+ASV_EER_pct,0.764,0.633,0.894,"target vs nontarget, bonafide trials only"
+ASV_AUC,0.99939,0.99883,0.99978,
+ASV_EER_thr,0.4322,,,cosine
+min_DCF,0.07534,,,"p_target=0.01, thr=0.5424"
+SPF_EER_pct,27.045,26.561,27.544,target vs all-spoof (vulnerability)
+SPF_FAR_at_prod_thr_pct,23.384,,,prod threshold=0.68
+BPCER_at_prod_thr_pct,33.240,,,bona-target rejection at prod thr
+SPF_FAR_at_ASV_EER_thr_pct,64.460,,,ASV-EER thr=0.4322
+BPCER_at_ASV_EER_thr_pct,0.764,,,
+
+per_attack,n,spf_far_prod_pct,spf_far_at_eer_pct,mean_cosine
+A07,4914,23.850,95.543,0.6099
+A08,4914,2.747,82.397,0.5161
+A09,4914,0.000,0.997,0.1861
+A10,4914,60.114,96.154,0.6870
+A11,4914,56.146,95.665,0.6747
+A12,4914,21.734,85.857,0.5714
+A13,4913,1.812,67.026,0.4737
+A14,4914,25.234,96.011,0.6157
+A15,4914,42.593,98.698,0.6558
+A16,4914,69.760,98.453,0.7209
+A17,4914,0.000,1.526,0.1641
+A18,4914,0.000,4.151,0.2364
+A19,4914,0.000,15.507,0.3134

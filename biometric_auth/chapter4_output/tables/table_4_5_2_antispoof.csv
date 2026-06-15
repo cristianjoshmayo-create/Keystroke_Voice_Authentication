@@ -1,0 +1,7 @@
+class,n,accepted,rejected,cos_mean,cos_std,cos_min,cos_max,hf4_mean,flat_mean,IAPMR_pct,APCER_pct,note
+genuine,21,0,21,0.5512,0.0589,0.4357,0.6463,0.0147,0.0724,,,BPCER = 100.0%
+replay,20,0,20,0.4512,0.0739,0.2739,0.6110,0.0527,0.1307,0.00,0.00,IAPMR = 0.0%
+clone,20,0,20,0.4736,0.0495,0.3779,0.5715,0.1367,0.1252,0.00,0.00,IAPMR = 0.0%
+ai_replay,1,0,1,0.2517,0.0000,0.2517,0.2517,0.1576,0.3013,0.00,0.00,IAPMR = 0.0%
+
+SUMMARY (attacks pooled),41,0,41,,,,,,,0.00,0.00,BPCER=100.00% HTER=50.00%

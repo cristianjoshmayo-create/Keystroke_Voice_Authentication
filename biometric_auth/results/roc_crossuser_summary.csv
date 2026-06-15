@@ -1,0 +1,4 @@
+algorithm,protocol,n_trials,auc,eer
+RandomForest,cross-user-keystroke,6750,0.9966,0.0182
+ECAPA,cross-user-voice,3213,0.9933,0.0312
+Fused,cross-user-mature,1130,1.0000,0.0000

@@ -1,0 +1,10 @@
+attack,iso_class,thr_0.45_pct,thr_0.55_pct,thr_0.65_pct,thr_0.80_pct,n
+Genuine accept rate (1 - FRR),ISO 19795-1 §9.3 baseline (genuine),89.24,85.20,80.29,69.58,10200
+A — Zero-effort impostor (pooled),ISO 19795-1 §9.3.1 zero-effort impostor,11.83,8.52,6.11,2.93,12750
+B — Population-mean replay,ISO 19795-1 §9.3.2 targeted impostor (stat. brute force),25.49,17.65,9.80,0.00,51
+C — Population p10 attack,ISO 19795-1 §9.3.2 targeted impostor (differential quantile),25.49,7.84,1.96,0.00,51
+C — Population p25 attack,ISO 19795-1 §9.3.2 targeted impostor (differential quantile),31.37,19.61,3.92,0.00,51
+C — Population p50 attack,ISO 19795-1 §9.3.2 targeted impostor (differential quantile),31.37,25.49,25.49,9.80,51
+C — Population p75 attack,ISO 19795-1 §9.3.2 targeted impostor (differential quantile),9.80,5.88,0.00,0.00,51
+C — Population p90 attack,ISO 19795-1 §9.3.2 targeted impostor (differential quantile),1.96,1.96,0.00,0.00,51
+D — Best-match adversarial replay (worst-case),ISO 19795-1 §9.3.3 skilled impostor (Doddington 'wolf'),98.04,98.04,96.08,94.12,51
